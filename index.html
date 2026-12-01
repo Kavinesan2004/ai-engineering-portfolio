@@ -1,0 +1,2401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>AI Engineer Portfolio</title>
+    <meta
+      name="description"
+      content="AI and machine learning engineer portfolio: PyTorch, CNNs, NumPy from first principles, and interactive demos."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <style>
+      /* Core layout baseline */
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+        height: 100%;
+        box-sizing: border-box;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--t);
+        font:
+          16px/1.6 "Manrope",
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--bg);
+        z-index: 60;
+      }
+      a {
+        color: inherit;
+      }
+      .mono {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+      }
+      :focus-visible {
+        outline: 2px solid var(--c);
+        outline-offset: 3px;
+      }
+      header {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 50;
+        backdrop-filter: blur(10px);
+      }
+      nav {
+        max-width: 1180px;
+        margin: auto;
+        padding: 14px 20px;
+        display: flex;
+        gap: 6px 18px;
+        align-items: center;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      nav b {
+        margin-right: auto;
+        font-weight: 700;
+      }
+      nav a {
+        text-decoration: none;
+      }
+      section {
+        max-width: 1180px;
+        margin: auto;
+        padding: 88px 20px 0;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h2 {
+        margin-bottom: 10px;
+      }
+      .lead {
+        margin: 0 0 32px;
+      }
+      #hero {
+        position: relative;
+        min-height: 88vh;
+        display: flex;
+        align-items: center;
+        padding-top: 40px;
+        overflow: hidden;
+        max-width: none;
+      }
+      #bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hin {
+        position: relative;
+        max-width: 1180px;
+        margin: auto;
+        padding: 0 20px;
+        width: 100%;
+      }
+      .pill {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        border: 1px solid var(--b);
+        background: var(--s);
+        padding: 5px 14px;
+        font-size: 13px;
+        color: var(--m);
+      }
+      .dot {
+        display: inline-block;
+      }
+      .sub {
+        font-size: 18px;
+        color: var(--m);
+        max-width: 56ch;
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 28px 0 20px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--b);
+        background: var(--s);
+        color: var(--t);
+        padding: 10px 18px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+      .card {
+        background: var(--s);
+        border: 1px solid var(--b);
+        padding: 20px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 12px;
+        padding: 2px 9px;
+        border: 1px solid var(--b);
+        color: var(--m);
+        margin: 0 6px 6px 0;
+      }
+      .legend {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+        font-size: 13px;
+      }
+      .proj {
+        padding: 0;
+      }
+      .proj summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 20px;
+      }
+      .proj summary::-webkit-details-marker {
+        display: none;
+      }
+      .proj .body {
+        padding: 0 20px 20px;
+        border-top: 1px solid var(--b);
+        font-size: 14.5px;
+        color: var(--m);
+      }
+      .proj .body b {
+        color: var(--t);
+        display: block;
+        margin-top: 14px;
+        font-size: 13px;
+      }
+      .tl {
+        border-left: 2px solid var(--b);
+        margin-left: 6px;
+        padding-left: 22px;
+      }
+      .tl div {
+        position: relative;
+        margin-bottom: 22px;
+      }
+      .tl div::before {
+        content: "";
+        position: absolute;
+        left: -29px;
+        top: 7px;
+        width: 10px;
+        height: 10px;
+      }
+      .tl .yr {
+        color: var(--c);
+        font-size: 13px;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      input,
+      textarea,
+      select {
+        background: var(--s2);
+        border: 1px solid var(--b);
+        color: var(--t);
+        padding: 9px 12px;
+        font: inherit;
+        font-size: 14px;
+        max-width: 100%;
+      }
+      textarea {
+        width: 100%;
+        min-height: 110px;
+      }
+      label {
+        font-size: 13px;
+        color: var(--m);
+      }
+      .lab {
+        display: grid;
+        gap: 16px;
+      }
+      .lab h3 {
+        margin: 0 0 4px;
+      }
+      .lab p {
+        margin: 0 0 14px;
+        color: var(--m);
+        font-size: 14px;
+      }
+      svg text {
+        fill: var(--m);
+        font-size: 11px;
+      }
+      .cg {
+        display: grid;
+        gap: 2px;
+        margin: 4px 0;
+      }
+      .cg i {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-style: normal;
+        font-size: 9px;
+        color: #000;
+      }
+      .rm {
+        display: grid;
+        gap: 14px;
+      }
+      .lvl {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+      .lvl > b {
+        min-width: 150px;
+      }
+      .met {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+        text-align: center;
+      }
+      .met div {
+        background: var(--s2);
+        padding: 8px;
+      }
+      .met strong {
+        display: block;
+        font-size: 20px;
+        color: var(--c);
+      }
+      footer {
+        max-width: 1180px;
+        margin: 80px auto 0;
+        padding: 24px 20px 40px;
+        border-top: 1px solid var(--b);
+        color: var(--m);
+        font-size: 13px;
+      }
+      .ph {
+        color: var(--warn);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* Bespoke technical/editorial visual system */
+      :root {
+        --bg: #090b0d;
+        --s: #101316;
+        --s2: #15191c;
+        --b: #293136;
+        --t: #edf1ed;
+        --m: #9da9a4;
+        --a: #c8ff55;
+        --a2: #5ed8c4;
+        --c: #86e7dc;
+        --grid: rgba(200, 255, 85, 0.055);
+      }
+
+      body {
+        background:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px), var(--bg);
+        background-size: 64px 64px;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 100;
+        box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.34);
+      }
+
+      a,
+      button,
+      input,
+      textarea,
+      select {
+        transition:
+          border-color 160ms ease,
+          background 160ms ease,
+          color 160ms ease,
+          transform 160ms ease;
+      }
+      .mono,
+      nav,
+      .tag,
+      .pill,
+      label,
+      footer {
+        font-family: "IBM Plex Mono", monospace;
+      }
+
+      header {
+        background: rgba(9, 11, 13, 0.82);
+        border-bottom-color: rgba(200, 255, 85, 0.16);
+      }
+      nav b {
+        letter-spacing: -0.02em;
+      }
+      nav a {
+        position: relative;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 100%;
+        bottom: -7px;
+        height: 1px;
+        background: var(--a);
+        transition: right 180ms ease;
+      }
+      nav a:hover::after {
+        right: 0;
+      }
+
+      section {
+        max-width: 1180px;
+      }
+      h2 {
+        position: relative;
+        font-size: clamp(32px, 5vw, 54px);
+        letter-spacing: -0.045em;
+      }
+      h2::before {
+        content: "//";
+        margin-right: 12px;
+        color: var(--a);
+        font:
+          500 0.54em "IBM Plex Mono",
+          monospace;
+        vertical-align: middle;
+      }
+      .lead {
+        max-width: 70ch;
+        font-size: 17px;
+      }
+
+      #hero {
+        min-height: 82vh;
+        border-bottom: 1px solid var(--b);
+      }
+      #hero::before {
+        content: "01";
+        position: absolute;
+        right: 3vw;
+        bottom: 10%;
+        color: rgba(200, 255, 85, 0.12);
+        font:
+          500 clamp(150px, 24vw, 330px)/0.8 "IBM Plex Mono",
+          monospace;
+      }
+      .hin {
+        max-width: 1180px;
+      }
+      .pill {
+        border-radius: 2px;
+        border-color: var(--b);
+        background: var(--s);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        background: var(--a);
+        box-shadow: 0 0 12px rgba(200, 255, 85, 0.7);
+      }
+      h1 {
+        max-width: 11ch;
+        font-size: clamp(52px, 8.2vw, 96px);
+        line-height: 0.93;
+        letter-spacing: -0.065em;
+      }
+      h1 span {
+        background: none;
+        color: var(--a);
+      }
+      .sub {
+        padding-left: 18px;
+        border-left: 2px solid var(--a);
+      }
+
+      .btn {
+        border-radius: 3px;
+        background: transparent;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .btn.p {
+        background: var(--a);
+        border-color: var(--a);
+        color: #0b0d0b;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--a);
+        color: var(--a);
+      }
+      .btn.p:hover {
+        background: #dafd91;
+        color: #0b0d0b;
+      }
+
+      .grid {
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .grid > .card {
+        grid-column: span 4;
+      }
+      #skg .card:nth-child(1),
+      #skg .card:nth-child(4) {
+        grid-column: span 5;
+      }
+      #skg .card:nth-child(2),
+      #skg .card:nth-child(3) {
+        grid-column: span 7;
+      }
+      #skg .card:nth-child(5) {
+        grid-column: span 12;
+      }
+      #pg .proj {
+        grid-column: span 6;
+      }
+      #pg .proj[open] {
+        grid-column: 1 / -1;
+      }
+
+      .card {
+        position: relative;
+        background: linear-gradient(
+          135deg,
+          rgba(16, 19, 22, 0.96),
+          rgba(12, 14, 16, 0.96)
+        );
+        border: 1px solid var(--b);
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        right: -1px;
+        top: -1px;
+        border-top: 1px solid var(--a);
+        border-right: 1px solid var(--a);
+      }
+      .card h3 {
+        letter-spacing: -0.02em;
+      }
+      .tag {
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.015);
+        font-size: 11px;
+      }
+      .st-hands {
+        color: var(--a);
+        border-color: rgba(200, 255, 85, 0.35);
+      }
+      .st-learning {
+        color: var(--c);
+        border-color: rgba(134, 231, 220, 0.35);
+      }
+      .st-planned {
+        border-style: solid;
+      }
+
+      .proj summary {
+        min-height: 190px;
+      }
+      .proj h3 {
+        font-size: 23px;
+        max-width: 24ch;
+      }
+      .proj .body {
+        border-top-color: var(--b);
+      }
+      .proj summary::after {
+        content: "+";
+        position: absolute;
+        right: 20px;
+        bottom: 18px;
+        color: var(--a);
+        font:
+          20px "IBM Plex Mono",
+          monospace;
+      }
+      .proj[open] summary::after {
+        content: "−";
+      }
+
+      .tl {
+        border-left: 1px solid var(--b);
+      }
+      .tl div::before {
+        left: -28px;
+        width: 9px;
+        height: 9px;
+        border: 2px solid var(--bg);
+        outline: 1px solid var(--a);
+        background: var(--a);
+      }
+      .lab {
+        grid-template-columns: repeat(12, 1fr);
+      }
+      .lab > .card {
+        grid-column: span 6;
+      }
+      .lab > .card:nth-child(1),
+      .lab > .card:nth-child(4) {
+        grid-column: span 7;
+      }
+      .lab > .card:nth-child(2),
+      .lab > .card:nth-child(3) {
+        grid-column: span 5;
+      }
+
+      input,
+      textarea,
+      select {
+        border-radius: 2px;
+        background: #0c0f11;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: var(--a);
+        outline: none;
+      }
+      .lvl {
+        border-bottom: 1px solid var(--b);
+        padding: 12px 0;
+      }
+      .lvl:last-child {
+        border-bottom: 0;
+      }
+      .lvl > b {
+        min-width: 220px;
+      }
+      .met div {
+        border-radius: 2px;
+      }
+      footer {
+        max-width: 1180px;
+        border-top-color: var(--b);
+      }
+
+      @media (max-width: 760px) {
+        nav {
+          gap: 8px 14px;
+        }
+        nav b {
+          width: 100%;
+        }
+        #hero {
+          min-height: 72vh;
+        }
+        h1 {
+          font-size: clamp(46px, 15vw, 72px);
+        }
+        .grid,
+        .lab {
+          grid-template-columns: 1fr;
+        }
+        .grid > .card,
+        #skg .card,
+        #pg .proj,
+        .lab > .card,
+        .lab > .card:nth-child(n) {
+          grid-column: auto;
+        }
+        #hero::before {
+          display: none;
+        }
+        .lvl > b {
+          min-width: 100%;
+        }
+      }
+
+      .blueprints {
+        position: absolute;
+        right: 1.5%;
+        top: 12%;
+        width: min(44vw, 520px);
+        height: 76%;
+        opacity: 0.44;
+        border-left: 1px solid rgba(134, 231, 220, 0.1);
+      }
+      .blueprints::before,
+      .blueprints::after {
+        position: absolute;
+        font:
+          500 10px "IBM Plex Mono",
+          monospace;
+        color: rgba(200, 255, 85, 0.55);
+        letter-spacing: 0.12em;
+      }
+      .blueprints::before {
+        content: "AIRFRAME / 04";
+        right: 0;
+        top: 0;
+      }
+      .blueprints::after {
+        content: "DEFENSE ARRAY / MK.I";
+        left: 8px;
+        bottom: 0;
+      }
+      .blueprints svg {
+        position: absolute;
+        overflow: visible;
+        fill: none;
+        stroke: rgba(134, 231, 220, 0.72);
+        stroke-width: 1;
+        vector-effect: non-scaling-stroke;
+      }
+      .blueprints .jet {
+        width: 78%;
+        height: 26%;
+        right: 0;
+        top: 68%;
+        transform: none;
+        stroke-width: 0.8;
+      }
+      .blueprints .missile {
+        width: 58%;
+        height: 82%;
+        left: 4%;
+        right: auto;
+        bottom: 4%;
+        transform: none;
+        stroke-width: 0.9;
+      }
+      .blueprints .measure {
+        stroke: rgba(200, 255, 85, 0.38);
+        stroke-dasharray: 3 5;
+      }
+      .hin {
+        z-index: 3;
+      }
+
+      /* ============ BLUEPRINT HANGAR ADD-ON v2 ============ */
+      .bp3d {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .bp3d figure {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      .bp3d canvas {
+        display: block;
+        width: 100%;
+        height: 420px;
+        cursor: grab;
+        touch-action: pan-y;
+        background: radial-gradient(
+          ellipse at 50% 60%,
+          rgba(134, 231, 220, 0.07),
+          transparent 70%
+        );
+      }
+      .bp3d canvas:active {
+        cursor: grabbing;
+      }
+      .bp3d figcaption {
+        padding: 10px 16px;
+        border-top: 1px solid var(--b);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--m);
+      }
+      @media (max-width: 760px) {
+        .bp3d {
+          grid-template-columns: 1fr;
+        }
+        .bp3d canvas {
+          height: 320px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Primary">
+        <b id="navname"></b> <a href="#about">About</a
+        ><a href="#skills">Skills</a><a href="#projects">Projects</a
+        ><a href="#lab">Lab</a><a href="#experience">Experience</a
+        ><a href="#roadmap">Roadmap</a><a href="#github">GitHub</a
+        ><a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section id="hero">
+        <canvas id="bg" aria-hidden="true"></canvas>
+        <div class="blueprints" aria-hidden="true">
+          <svg class="jet" viewBox="0 0 500 260">
+            <g stroke-linejoin="round">
+              <path
+                d="M32 132 L126 126 L205 116 L260 42 L285 42 L274 112 L342 94 L470 86 L470 174 L342 166 L274 148 L285 218 L260 218 L205 144 L126 134 L32 128 Z"
+              />
+              <path
+                d="M205 116 L260 42 M205 144 L260 218 M274 112 L342 94 M274 148 L342 166"
+                class="measure"
+              />
+              <path d="M126 126 L126 134 M342 94 L342 166 M470 86 L470 174" />
+              <path d="M260 42 L270 28 L285 42 M260 218 L270 232 L285 218" />
+              <path d="M32 128 L32 132 M470 86 L486 96 L486 164 L470 174" />
+              <circle cx="270" cy="130" r="5" />
+              <circle cx="270" cy="130" r="12" class="measure" />
+              <path d="M270 118 L270 142 M258 130 L282 130" class="measure" />
+              <text
+                x="84"
+                y="118"
+                fill="rgba(200,255,85,.7)"
+                stroke="none"
+                font-size="8"
+              >
+                TOP PLAN / AIRFRAME
+              </text>
+              <text
+                x="390"
+                y="78"
+                fill="rgba(200,255,85,.7)"
+                stroke="none"
+                font-size="8"
+              >
+                412.5
+              </text>
+            </g>
+          </svg>
+          <svg class="missile" viewBox="0 0 300 520">
+            <g>
+              <path
+                d="M150 20 L178 74 L178 180 L196 214 L196 350 L178 386 L178 476 L150 500 L122 476 L122 386 L104 350 L104 214 L122 180 L122 74 Z"
+              />
+              <path
+                d="M122 74 L150 20 L178 74 M122 180 L150 202 L178 180 M104 214 L150 202 L196 214 M104 350 L150 362 L196 350 M122 386 L150 362 L178 386 M122 476 L150 500 L178 476"
+              />
+              <path
+                d="M122 98 L178 98 M122 126 L178 126 M122 154 L178 154 M104 214 L196 214 M104 350 L196 350 M122 386 L178 386 M122 454 L178 454"
+              />
+              <path
+                d="M122 180 L104 214 L122 214 M178 180 L196 214 L178 214 M122 386 L104 350 L122 350 M178 386 L196 350 L178 350"
+              />
+              <path d="M122 386 L78 438 L122 454 M178 386 L222 438 L178 454" />
+              <path
+                d="M150 202 L150 362 M122 214 L178 214 M122 350 L178 350"
+                class="measure"
+              />
+              <circle cx="150" cy="62" r="4" />
+              <circle cx="150" cy="62" r="14" class="measure" />
+              <circle cx="150" cy="282" r="18" />
+              <circle cx="150" cy="282" r="9" class="measure" />
+              <circle cx="150" cy="420" r="7" />
+              <circle cx="150" cy="420" r="16" class="measure" />
+              <path d="M150 250 L150 314 M118 282 L182 282" class="measure" />
+              <path d="M122 476 L122 500 M178 476 L178 500 M150 500 L150 514" />
+              <path
+                d="M90 74 L122 74 M178 74 L210 74 M86 214 L104 214 M196 214 L214 214 M86 350 L104 350 M196 350 L214 350 M78 438 L122 454 M178 454 L222 438"
+                class="measure"
+              />
+              <text
+                x="185"
+                y="92"
+                fill="rgba(200,255,85,.7)"
+                stroke="none"
+                font-size="8"
+              >
+                NOSE CONE
+              </text>
+              <text
+                x="205"
+                y="242"
+                fill="rgba(200,255,85,.7)"
+                stroke="none"
+                font-size="8"
+              >
+                STAGE II
+              </text>
+              <text
+                x="204"
+                y="366"
+                fill="rgba(200,255,85,.7)"
+                stroke="none"
+                font-size="8"
+              >
+                STAGE I
+              </text>
+              <text
+                x="224"
+                y="438"
+                fill="rgba(200,255,85,.7)"
+                stroke="none"
+                font-size="8"
+              >
+                AFT
+              </text>
+            </g>
+          </svg>
+        </div>
+        <div class="hin">
+          <span class="pill"
+            ><i class="dot"></i>AI Engineering Intern, since July 2026</span
+          >
+          <h1>Engineering intelligence from first principles.</h1>
+          <p class="sub">
+            <b id="heroname"></b> — AI Engineer and Machine Learning Engineer. I
+            build and experiment with intelligent systems, exploring machine
+            learning, deep learning, and the engineering behind modern AI.
+          </p>
+          <div class="btns">
+            <a class="btn p" href="#projects">View projects</a
+            ><a class="btn" id="resumeBtn" href="#">Download resume</a
+            ><a class="btn" href="#contact">Contact me</a
+            ><a class="btn" id="ghBtn" href="#" rel="noopener">GitHub</a
+            ><a class="btn" id="liBtn" href="#" rel="noopener">LinkedIn</a>
+          </div>
+          <p class="mono" style="font-size: 13px; color: var(--m)">
+            PyTorch · CNNs · NumPy from scratch · B.Tech ECE, SASTRA University,
+            2025
+          </p>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2>About</h2>
+        <p class="lead">
+          I studied Electronics and Communication Engineering at SASTRA
+          University, where signals, linear algebra, and systems thinking led me
+          toward machine learning. I care about how models work inside, so I
+          implement ideas by hand before reaching for libraries. Today I build
+          neural networks in PyTorch, and I want to grow into building practical
+          AI applications and, in time, advanced AI systems.
+        </p>
+        <div class="card">
+          <h3 style="margin-top: 0">Journey</h3>
+          <div class="tl" id="tl"></div>
+          <form id="tlf" class="row">
+            <input
+              id="tly"
+              placeholder="Year"
+              size="8"
+              required
+              aria-label="Year"
+            /><input
+              id="tlt"
+              placeholder="New milestone"
+              size="30"
+              required
+              aria-label="Milestone"
+            /><button class="btn" type="submit">Add milestone</button>
+          </form>
+          <p style="font-size: 12px; color: var(--m); margin: 8px 0 0">
+            Milestones added here last for this visit only. To keep one, add it
+            to <span class="mono">CFG.timeline</span> in the page source.
+          </p>
+        </div>
+      </section>
+
+      <section id="skills">
+        <h2>Technical skills</h2>
+        <p class="lead">
+          Grouped by what I actually do, with an honest status on each item.
+        </p>
+        <div class="legend">
+          <span class="tag st-hands">Hands-on</span
+          ><span class="tag st-learning">Learning now</span
+          ><span class="tag st-planned">Planned</span>
+        </div>
+        <div class="grid" id="skg"></div>
+      </section>
+
+      <section id="projects">
+        <h2>Featured projects</h2>
+        <p class="lead">
+          Open a project for details. Fields marked
+          <span class="ph">to add</span> are waiting for verified information
+          from me, so nothing here is invented.
+        </p>
+        <div class="grid" id="pg"></div>
+      </section>
+
+      <section id="lab">
+        <h2>Engineering lab</h2>
+        <p class="lead">
+          Small working demos, running in your browser. They illustrate the
+          concepts; they are not results from my projects.
+        </p>
+        <div class="lab">
+          <div class="card">
+            <h3>Neural network playground</h3>
+            <p>
+              Change the hidden layers, then run a forward pass with random
+              weights. Node brightness is activation (tanh); line width is
+              weight × input.
+            </p>
+            <div class="row" id="nnc"></div>
+            <svg
+              id="nn"
+              viewBox="0 0 440 220"
+              width="100%"
+              role="img"
+              aria-label="Neural network diagram"
+            ></svg>
+            <div class="row">
+              <button class="btn" id="nnrun">Run forward pass</button
+              ><button class="btn" id="nnrnd">New random weights</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Convolution playground</h3>
+            <p>
+              An 8×8 image, a 3×3 kernel, stride 1, no padding. Each output
+              pixel is the sum of the window times the kernel.
+            </p>
+            <div class="row">
+              <label
+                >Kernel
+                <select id="ck"></select></label
+              ><label
+                >Step
+                <input type="range" id="cs" min="0" max="35" value="0" /></label
+              ><button class="btn" id="cp">Play</button>
+            </div>
+            <div class="row" style="align-items: flex-start; margin-top: 10px">
+              <div>
+                <div
+                  class="cg"
+                  id="ci"
+                  style="grid-template-columns: repeat(8, 22px)"
+                ></div>
+                <small style="color: var(--m)">Input</small>
+              </div>
+              <div>
+                <div
+                  class="cg"
+                  id="ck3"
+                  style="grid-template-columns: repeat(3, 30px)"
+                ></div>
+                <small style="color: var(--m)">Kernel</small>
+              </div>
+              <div>
+                <div
+                  class="cg"
+                  id="co"
+                  style="grid-template-columns: repeat(6, 26px)"
+                ></div>
+                <small style="color: var(--m)">Feature map</small>
+              </div>
+            </div>
+            <p class="mono" id="cm" style="margin: 10px 0 0"></p>
+          </div>
+
+          <div class="card">
+            <h3>Gradient descent</h3>
+            <p>
+              Loss L(w) = (w − 2)². Update: w ← w − η·2(w − 2). Try η above 1 to
+              watch it diverge.
+            </p>
+            <div class="row">
+              <label
+                >Learning rate
+                <input
+                  type="range"
+                  id="lr"
+                  min="0.01"
+                  max="1.15"
+                  step="0.01"
+                  value="0.2" />
+                <span id="lrv" class="mono"></span></label
+              ><button class="btn" id="gs">Step</button
+              ><button class="btn" id="gr">Run 20</button
+              ><button class="btn" id="gz">Reset</button>
+            </div>
+            <svg
+              id="gd"
+              viewBox="0 0 440 200"
+              width="100%"
+              role="img"
+              aria-label="Loss curve with descent path"
+            ></svg>
+            <p class="mono" id="gm" style="margin: 0"></p>
+          </div>
+
+          <div class="card">
+            <h3>Model evaluation</h3>
+            <p>
+              Enter confusion matrix counts for a binary classifier. Metrics
+              update as you type.
+            </p>
+            <div class="row" id="ev"></div>
+            <div
+              class="cg"
+              id="evm"
+              style="grid-template-columns: repeat(2, 80px); margin-top: 12px"
+            ></div>
+            <div class="met" id="evo"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="card" id="exp"></div>
+      </section>
+
+      <section id="roadmap">
+        <h2>Learning roadmap</h2>
+        <p class="lead">
+          Where I am and where I’m going, shown without rounding up.
+        </p>
+        <div class="legend">
+          <span class="tag st-hands">Done</span
+          ><span class="tag st-learning">In progress</span
+          ><span class="tag st-planned">Planned</span>
+        </div>
+        <div class="rm card" id="rm"></div>
+      </section>
+
+      <section id="github">
+        <h2>GitHub</h2>
+        <div class="card" id="ghc">
+          <p style="margin: 0; color: var(--m)">Loading…</p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p class="lead">
+          Email me directly or use the form, which opens your mail app with the
+          message filled in.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <p class="row" style="margin-top: 0">
+              <a class="btn" id="mailBtn" href="#">Email</a
+              ><a class="btn" id="liBtn2" href="#" rel="noopener">LinkedIn</a
+              ><a class="btn" id="ghBtn2" href="#" rel="noopener">GitHub</a>
+            </p>
+            <h3>Resume</h3>
+            <p style="color: var(--m); font-size: 14px; margin: 0 0 10px">
+              Education: B.Tech ECE, SASTRA University (2025). Experience: AI
+              Engineering Intern (2026). Certifications:
+              <span class="ph">to add</span>.
+            </p>
+            <a class="btn p" id="resumeBtn2" href="#">Download CV</a>
+          </div>
+          <form class="card" id="cf" novalidate>
+            <div style="display: grid; gap: 10px">
+              <label
+                >Name<br /><input id="fn" required style="width: 100%" /></label
+              ><label
+                >Email<br /><input
+                  id="fe"
+                  type="email"
+                  required
+                  style="width: 100%"
+              /></label>
+              <label
+                >Message<br /><textarea
+                  id="fm"
+                  required
+                  minlength="10"
+                ></textarea>
+              </label>
+              <input
+                id="fh"
+                tabindex="-1"
+                autocomplete="off"
+                aria-hidden="true"
+                style="position: absolute; left: -9999px"
+              />
+              <button class="btn p" type="submit">Send message</button
+              ><small id="fs" role="status" style="color: var(--m)"></small>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ BLUEPRINT HANGAR ADD-ON v2 ============ -->
+      <section id="hangar">
+        <h2>Blueprint hangar</h2>
+        <p class="lead">
+          Two airframes as live 3D wireframes: internal structure, hardpoints,
+          afterburners, a scanning plane and callouts. Drag to rotate, or use
+          the left and right arrow keys.
+        </p>
+        <div class="bp3d">
+          <figure class="card">
+            <canvas
+              id="bpJet"
+              tabindex="0"
+              role="img"
+              aria-label="Rotating 3D wireframe blueprint of a twin-engine delta-wing jet"
+            ></canvas>
+            <figcaption class="mono">
+              AIRFRAME / 04 &middot; twin-engine delta jet
+            </figcaption>
+          </figure>
+          <figure class="card">
+            <canvas
+              id="bpMissile"
+              tabindex="0"
+              role="img"
+              aria-label="Rotating 3D wireframe blueprint of a guided missile"
+            ></canvas>
+            <figcaption class="mono">
+              DEFENSE ARRAY / MK.I &middot; guided missile
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Placeholders in <span class="ph">amber</span> need your details. Edit the
+      <span class="mono">CFG</span> object at the top of the script.
+    </footer>
+
+    <script>
+      const CFG = {
+        name: "[Kavinesan]",
+        email: "kavinesan@gmail.com",
+        github: "",
+        linkedin: "",
+        resume: "",
+        timeline: [
+          {
+            y: "2025",
+            t: "B.Tech graduation, Electronics and Communication Engineering.",
+          },
+          {
+            y: "2026",
+            t: "AI Engineering internship and hands-on AI/ML development.",
+          },
+          {
+            y: "Future",
+            t: "Advanced AI engineering, generative AI, AI systems, and production-level intelligent applications.",
+          },
+        ],
+        skills: {
+          Programming: [
+            ["Python", "hands"],
+            ["NumPy", "hands"],
+            ["Pandas", "hands"],
+            ["SQL", "learning"],
+            ["Git", "hands"],
+          ],
+          "Machine learning": [
+            ["Regression", "hands"],
+            ["Classification", "hands"],
+            ["KNN", "hands"],
+            ["Model evaluation", "hands"],
+            ["Feature engineering", "learning"],
+            ["Exploratory data analysis", "hands"],
+          ],
+          "Deep learning": [
+            ["Neural networks", "hands"],
+            ["Backpropagation", "hands"],
+            ["CNN", "hands"],
+            ["PyTorch", "hands"],
+            ["Computer vision", "hands"],
+            ["Image processing", "hands"],
+          ],
+          "AI engineering": [
+            ["Model development", "hands"],
+            ["Model experimentation", "hands"],
+            ["AI application development", "learning"],
+            ["Data pipelines", "learning"],
+            ["Model evaluation", "hands"],
+          ],
+          "Emerging areas": [
+            ["Generative AI", "learning"],
+            ["LLMs", "learning"],
+            ["RAG", "planned"],
+            ["AI agents", "planned"],
+            ["Agent orchestration", "planned"],
+            ["LLM evaluation", "planned"],
+            ["AI observability", "planned"],
+            ["AI security and guardrails", "planned"],
+            ["MLOps and GenAIOps", "planned"],
+            ["Cloud AI engineering", "planned"],
+            ["AI system design", "planned"],
+          ],
+        },
+        projects: [
+          {
+            t: "Custom CNN for cat and dog classification",
+            cat: "Deep learning · Computer vision",
+            st: "In progress",
+            p: "Binary image classification with a CNN designed and tuned through experiments.",
+            stack: [
+              "Python",
+              "PyTorch",
+              "Batch norm",
+              "GELU",
+              "Dropout",
+              "Global average pooling",
+              "Mixup",
+              "Test-time augmentation",
+              "Threshold optimization",
+            ],
+            math: "Cross-entropy loss, convolution as local weighted sums, mixup as convex combinations of samples and labels, F1 as the harmonic mean of precision and recall.",
+            res: "One experimental checkpoint reached about 91.03% validation accuracy and 89.95% macro F1 on a validation set of 736 images. These are experimental validation results, not independent test-set performance or a production benchmark.",
+            arch: [
+              "Input",
+              "Conv + BN + GELU blocks",
+              "Dropout",
+              "Global avg pool",
+              "Linear",
+              "Threshold",
+            ],
+            repo: "",
+          },
+          {
+            t: "EMNIST classification with PyTorch",
+            cat: "Deep learning",
+            st: "Experiments",
+            p: "Handwritten character recognition with a fully connected network and a CNN, compared side by side.",
+            stack: ["Python", "PyTorch"],
+            math: "Flattening, affine layers, activation functions, loss functions, backpropagation via the chain rule, optimizers.",
+            res: "MLP 784 → 128 → 10 has 101,770 parameters. The CNN has approximately 206,922. A CNN keeps the 2D neighbourhood of pixels and shares kernel weights across positions, while an MLP flattens the image and learns each pixel connection separately. Accuracy numbers: <span class='ph'>to add</span>.",
+            arch: [
+              "28×28 image",
+              "Conv / Flatten",
+              "Hidden layer",
+              "10 classes",
+            ],
+            repo: "",
+          },
+          {
+            t: "NumPy CNN and image processing from first principles",
+            cat: "AI foundations · Computer vision",
+            st: "Learning in public",
+            p: "Implementing image-processing and convolution ideas directly in NumPy.",
+            stack: ["Python", "NumPy"],
+            math: "Image matrices and channels, kernels, convolution, stride, padding, Gaussian blur, pooling.",
+            res: "Try the convolution playground in the lab. Which pieces are fully implemented and which are still in progress: <span class='ph'>to add</span>.",
+            arch: ["Image array", "Pad", "Slide kernel", "Feature map", "Pool"],
+            repo: "",
+          },
+          {
+            t: "Machine learning experiments",
+            cat: "Machine learning",
+            st: "Experiments",
+            p: "Core models built to understand the maths: linear regression with gradient descent, polynomial and logistic regression, KNN.",
+            stack: ["Python", "NumPy", "Pandas"],
+            math: "Mean squared error, gradient descent updates, R² score, sigmoid and log-loss, distance metrics, confusion matrices.",
+            res: "Individual experiment cards with datasets and metrics: <span class='ph'>to add</span>.",
+            arch: ["Data", "Model", "Loss", "Gradient step", "Evaluate"],
+            repo: "",
+          },
+          {
+            t: "MC AI — Minecraft AI assistant",
+            cat: "AI applications · Software engineering",
+            st: "Personal project, status to confirm",
+            p: "An exploration of an AI assistant inside Minecraft.",
+            stack: [
+              "Java",
+              "Minecraft Fabric",
+              "Python",
+              "Optional OpenAI backend",
+            ],
+            math: "Not applicable yet.",
+            res: "Current implementation progress: <span class='ph'>to add</span>. Nothing is claimed as finished.",
+            arch: [
+              "In-game UI",
+              "Fabric mod (Java)",
+              "Local assistant (Python)",
+              "Optional OpenAI backend",
+            ],
+            repo: "",
+          },
+        ],
+        exp: {
+          role: "AI Engineering Intern",
+          org: "Jeanuvs Private Limited",
+          when: "July 2026, six-month internship",
+          focus: [
+            "Python",
+            "AI/ML experimentation",
+            "Neural network development",
+            "PyTorch",
+            "EMNIST classification",
+            "Convolutional neural networks",
+          ],
+          ach: [],
+        },
+        roadmap: [
+          [
+            "AI/ML foundations",
+            [
+              ["Mathematics", "learning"],
+              ["Statistics and probability", "learning"],
+              ["NumPy", "done"],
+              ["Pandas", "done"],
+              ["Machine learning", "done"],
+              ["Model evaluation", "done"],
+            ],
+          ],
+          [
+            "Deep learning",
+            [
+              ["Neural networks", "done"],
+              ["Backpropagation", "done"],
+              ["CNNs", "done"],
+              ["PyTorch", "learning"],
+              ["Computer vision", "learning"],
+            ],
+          ],
+          [
+            "Generative AI",
+            [
+              ["Transformers", "planned"],
+              ["Attention", "planned"],
+              ["Foundation models", "planned"],
+              ["LLM architecture", "planned"],
+              ["Embeddings", "planned"],
+            ],
+          ],
+          [
+            "LLM application engineering",
+            [
+              ["Prompt engineering", "planned"],
+              ["Structured outputs", "planned"],
+              ["Function calling", "planned"],
+              ["Application architecture", "planned"],
+            ],
+          ],
+          [
+            "RAG engineering",
+            [
+              ["Document processing", "planned"],
+              ["Chunking", "planned"],
+              ["Vector databases", "planned"],
+              ["Retrieval", "planned"],
+              ["Reranking", "planned"],
+              ["RAG evaluation", "planned"],
+            ],
+          ],
+          [
+            "AI agents",
+            [
+              ["Tool calling", "planned"],
+              ["Planning", "planned"],
+              ["Memory", "planned"],
+              ["Multi-agent systems", "planned"],
+              ["Orchestration", "planned"],
+            ],
+          ],
+          [
+            "Production AI engineering",
+            [
+              ["Evaluation engineering", "planned"],
+              ["Observability", "planned"],
+              ["Guardrails", "planned"],
+              ["Security", "planned"],
+              ["MLOps and GenAIOps", "planned"],
+              ["Cloud deployment", "planned"],
+              ["AI system design", "planned"],
+            ],
+          ],
+        ],
+      };
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)];
+      const ph = (s) => `<span class="ph">${s}</span>`,
+        safe = (s) =>
+          String(s).replace(
+            /[&<>"]/g,
+            (c) =>
+              ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+          );
+      const nm = CFG.name.startsWith("[") ? ph(CFG.name) : safe(CFG.name);
+      $("#navname").innerHTML = nm;
+      $("#heroname").innerHTML = nm;
+      const link = (ids, url, fallback) =>
+        ids.forEach((i) => {
+          const e = $(i);
+          if (url) {
+            e.href = url;
+            e.target = "_blank";
+          } else {
+            e.href = fallback || "#contact";
+            e.title = "Add this link in CFG";
+          }
+        });
+      link(
+        ["#ghBtn", "#ghBtn2"],
+        CFG.github && `https://github.com/${CFG.github}`,
+      );
+      link(["#liBtn", "#liBtn2"], CFG.linkedin);
+      link(["#resumeBtn", "#resumeBtn2"], CFG.resume);
+      $("#mailBtn").href = "mailto:" + CFG.email;
+      // timeline
+      let TL = [...CFG.timeline];
+      const drawTL = () =>
+        ($("#tl").innerHTML = TL.map(
+          (e) =>
+            `<div><span class="yr mono">${safe(e.y)}</span><br>${safe(e.t)}</div>`,
+        ).join(""));
+      drawTL();
+      $("#tlf").onsubmit = (e) => {
+        e.preventDefault();
+        TL.splice(Math.max(TL.length - 1, 0), 0, {
+          y: $("#tly").value,
+          t: $("#tlt").value,
+        });
+        e.target.reset();
+        drawTL();
+      };
+      // skills
+      const lab = {
+        hands: "Hands-on",
+        learning: "Learning",
+        planned: "Planned",
+      };
+      $("#skg").innerHTML = Object.entries(CFG.skills)
+        .map(
+          ([k, v]) =>
+            `<div class="card"><h3 style="margin:0 0 12px;font-size:16px">${k}</h3>${v.map(([n, s]) => `<span class="tag st-${s}" title="${lab[s]}">${n}</span>`).join("")}</div>`,
+        )
+        .join("");
+      // projects
+      $("#pg").innerHTML = CFG.projects
+        .map(
+          (
+            p,
+          ) => `<details class="card proj"><summary><span class="tag st-learning">${p.st}</span><span class="tag">${p.cat}</span><h3>${p.t}</h3><span style="color:var(--m);font-size:14px">${p.p}</span></summary><div class="body">
+      <b>Technologies</b>${p.stack.map((s) => `<span class="tag">${s}</span>`).join("")}<b>Mathematical concepts</b>${p.math}<b>Results and notes</b>${p.res}
+      <b>Architecture</b><div class="row">${p.arch.map((a, i) => `${i ? "<span>→</span>" : ""}<span class="tag" style="margin:0">${a}</span>`).join("")}</div>
+      <b>Problem, challenges, lessons learned</b>${ph("to add")}<b>Repository</b>${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">${p.repo}</a>` : ph("to add")}</div></details>`,
+        )
+        .join("");
+      // experience
+      const x = CFG.exp;
+      $("#exp").innerHTML =
+        `<h3 style="margin:0">${x.role}, ${x.org}</h3><p class="mono" style="color:var(--c);font-size:13px">${x.when}</p><p style="color:var(--m)">Hands-on internship work focused on understanding and building neural networks.</p>${x.focus.map((f) => `<span class="tag">${f}</span>`).join("")}<p style="margin:10px 0 0;font-size:14px;color:var(--m)">Verified achievements and responsibilities: ${x.ach.length ? x.ach.map((a) => `<br>• ${safe(a)}`).join("") : ph("to add in CFG.exp.ach")}</p>`;
+      // roadmap
+      $("#rm").innerHTML = CFG.roadmap
+        .map(
+          ([l, it], i) =>
+            `<div class="lvl"><b>Level ${i + 1}<br><span style="font-weight:400;color:var(--m);font-size:14px">${l}</span></b><div>${it.map(([n, s]) => `<span class="tag ${s === "done" ? "st-hands" : "st-" + s}">${s === "done" ? "✓ " : s === "learning" ? "◐ " : ""}${n}</span>`).join("")}</div></div>`,
+        )
+        .join("");
+      // github
+      (async () => {
+        const c = $("#ghc");
+        if (!CFG.github) {
+          c.innerHTML = `<p style="margin:0;color:var(--m)">Set ${ph("CFG.github")} to your username and your public repositories will appear here.</p>`;
+          return;
+        }
+        try {
+          const r = await fetch(
+            `https://api.github.com/users/${CFG.github}/repos?sort=updated&per_page=6`,
+          );
+          if (!r.ok) throw 0;
+          const d = await r.json();
+          c.innerHTML = `<p style="margin:0 0 14px"><a href="https://github.com/${CFG.github}" target="_blank" rel="noopener">github.com/${safe(CFG.github)}</a></p><div class="grid">${d
+            .filter((r) => !r.fork)
+            .map(
+              (r) =>
+                `<a class="card" style="text-decoration:none" href="${r.html_url}" target="_blank" rel="noopener"><b>${safe(r.name)}</b><p style="color:var(--m);font-size:14px;margin:4px 0 8px">${safe(r.description || "No description")}</p><span class="tag">${safe(r.language || "n/a")}</span><span class="tag">★ ${r.stargazers_count}</span></a>`,
+            )
+            .join("")}</div>`;
+        } catch (e) {
+          c.innerHTML = `<p style="margin:0">Couldn’t load repositories right now. <a href="https://github.com/${safe(CFG.github)}" target="_blank" rel="noopener">View the profile on GitHub</a>.</p>`;
+        }
+      })();
+      // contact
+      $("#cf").onsubmit = (e) => {
+        e.preventDefault();
+        const n = $("#fn").value.trim(),
+          m = $("#fe").value.trim(),
+          b = $("#fm").value.trim(),
+          s = $("#fs");
+        if ($("#fh").value) return;
+        if (!n || !/^\S+@\S+\.\S+$/.test(m) || b.length < 10) {
+          s.textContent =
+            "Enter your name, a valid email, and a message of at least 10 characters.";
+          return;
+        }
+        s.textContent = "Opening your mail app…";
+        location.href = `mailto:${CFG.email}?subject=${encodeURIComponent("Portfolio enquiry from " + n)}&body=${encodeURIComponent(b + "\n\nReply to: " + m)}`;
+      };
+
+      // ---------- hero canvas
+      (() => {
+        const c = $("#bg"),
+          g = c.getContext("2d"),
+          rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        let W,
+          H,
+          N = [];
+        const css = (n) =>
+          getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+        const size = () => {
+          W = c.width = c.offsetWidth;
+          H = c.height = c.offsetHeight;
+          N = Array.from({ length: Math.min(70, (W / 16) | 0) }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.25,
+          }));
+        };
+        const draw = () => {
+          g.clearRect(0, 0, W, H);
+          const a = css("--a") || "#5b8cff";
+          if (W > 760) {
+            const cx = W * 0.76,
+              cy = H * 0.48;
+            g.save();
+            g.globalAlpha = 0.09;
+            g.strokeStyle = a;
+            g.lineWidth = 1;
+            for (let r = 70; r < 290; r += 55) {
+              g.beginPath();
+              g.arc(cx, cy, r, 0, Math.PI * 2);
+              g.stroke();
+            }
+            g.beginPath();
+            g.moveTo(cx - 300, cy);
+            g.lineTo(cx + 300, cy);
+            g.moveTo(cx, cy - 300);
+            g.lineTo(cx, cy + 300);
+            g.stroke();
+            g.restore();
+          }
+          N.forEach((p, i) => {
+            if (!rm) {
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.x < 0 || p.x > W) p.vx *= -1;
+              if (p.y < 0 || p.y > H) p.vy *= -1;
+            }
+            for (let j = i + 1; j < N.length; j++) {
+              const q = N[j],
+                d = Math.hypot(p.x - q.x, p.y - q.y);
+              if (d < 130) {
+                g.globalAlpha = (1 - d / 130) * 0.35;
+                g.strokeStyle = a;
+                g.beginPath();
+                g.moveTo(p.x, p.y);
+                g.lineTo(q.x, q.y);
+                g.stroke();
+              }
+            }
+            g.globalAlpha = 0.7;
+            g.fillStyle = a;
+            g.beginPath();
+            g.arc(p.x, p.y, 2, 0, 7);
+            g.fill();
+          });
+          if (!rm && !document.hidden) requestAnimationFrame(draw);
+        };
+        size();
+        draw();
+        addEventListener("resize", () => {
+          size();
+          draw();
+        });
+        document.addEventListener(
+          "visibilitychange",
+          () => !document.hidden && !rm && draw(),
+        );
+      })();
+
+      // ---------- NN playground
+      (() => {
+        let L = [3, 4, 4, 2],
+          Wt,
+          act = null;
+        const svg = $("#nn");
+        const rnd = () =>
+          (Wt = L.slice(1).map((n, i) =>
+            Array.from({ length: n }, () =>
+              Array.from({ length: L[i] }, () => Math.random() * 2 - 1),
+            ),
+          ));
+        const ctl = () => {
+          $("#nnc").innerHTML = [1, 2]
+            .map(
+              (i) =>
+                `<label>Hidden ${i}: <button class="btn" data-i="${i}" data-d="-1" aria-label="Fewer neurons in hidden layer ${i}">−</button> <b>${L[i]}</b> <button class="btn" data-i="${i}" data-d="1" aria-label="More neurons in hidden layer ${i}">+</button></label>`,
+            )
+            .join("");
+          $$("#nnc button").forEach(
+            (b) =>
+              (b.onclick = () => {
+                const i = +b.dataset.i,
+                  v = L[i] + +b.dataset.d;
+                if (v < 1 || v > 6) return;
+                L[i] = v;
+                act = null;
+                rnd();
+                ctl();
+                draw();
+              }),
+          );
+        };
+        const pos = (l, i) => [
+          50 + l * (340 / (L.length - 1)),
+          110 + (i - (L[l] - 1) / 2) * 34,
+        ];
+        const draw = (upto = -1) => {
+          let s = "";
+          for (let l = 1; l < L.length; l++)
+            for (let j = 0; j < L[l]; j++)
+              for (let i = 0; i < L[l - 1]; i++) {
+                const [a, b] = pos(l - 1, i),
+                  [c, d] = pos(l, j),
+                  on = act && l <= upto;
+                const w = on
+                  ? Math.min(3, Math.abs(Wt[l - 1][j][i] * act[l - 1][i]) * 2.5)
+                  : 0.4;
+                s += `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${on && Wt[l - 1][j][i] * act[l - 1][i] < 0 ? "var(--a2)" : "var(--a)"}" stroke-width="${w.toFixed(2)}" opacity="${on ? 0.8 : 0.25}"/>`;
+              }
+          for (let l = 0; l < L.length; l++)
+            for (let i = 0; i < L[l]; i++) {
+              const [x, y] = pos(l, i),
+                on = act && l <= upto,
+                o = on ? 0.25 + 0.75 * Math.abs(act[l][i]) : 0.15;
+              s += `<circle cx="${x}" cy="${y}" r="10" fill="var(--c)" fill-opacity="${o.toFixed(2)}" stroke="var(--c)"/>`;
+            }
+          s += ["Input", "Hidden 1", "Hidden 2", "Output"]
+            .map(
+              (t, l) =>
+                `<text x="${pos(l, 0)[0]}" y="16" text-anchor="middle">${t}</text>`,
+            )
+            .join("");
+          svg.innerHTML = s;
+        };
+        const run = () => {
+          const a = [Array.from({ length: L[0] }, () => Math.random() * 2 - 1)];
+          for (let l = 1; l < L.length; l++)
+            a.push(
+              Wt[l - 1].map((r) =>
+                Math.tanh(r.reduce((s, w, i) => s + w * a[l - 1][i], 0)),
+              ),
+            );
+          act = a;
+          for (let l = 0; l < L.length; l++)
+            setTimeout(
+              () => draw(l),
+              l *
+                (matchMedia("(prefers-reduced-motion:reduce)").matches
+                  ? 0
+                  : 450),
+            );
+        };
+        $("#nnrun").onclick = run;
+        $("#nnrnd").onclick = () => {
+          rnd();
+          run();
+        };
+        rnd();
+        ctl();
+        draw();
+      })();
+
+      // ---------- Convolution
+      (() => {
+        const img = [
+          "00000000",
+          "01111100",
+          "01000100",
+          "00000100",
+          "00001000",
+          "00010000",
+          "00100000",
+          "00100000",
+        ].map((r) => [...r].map(Number));
+        const K = {
+          "Sobel X (vertical edges)": [
+            [-1, 0, 1],
+            [-2, 0, 2],
+            [-1, 0, 1],
+          ],
+          "Sobel Y (horizontal edges)": [
+            [-1, -2, -1],
+            [0, 0, 0],
+            [1, 2, 1],
+          ],
+          "Box blur": [
+            [1, 1, 1],
+            [1, 1, 1],
+            [1, 1, 1],
+          ].map((r) => r.map((v) => v / 9)),
+          Sharpen: [
+            [0, -1, 0],
+            [-1, 5, -1],
+            [0, -1, 0],
+          ],
+          Laplacian: [
+            [0, 1, 0],
+            [1, -4, 1],
+            [0, 1, 0],
+          ],
+        };
+        $("#ck").innerHTML = Object.keys(K)
+          .map((k) => `<option>${k}</option>`)
+          .join("");
+        const out = () => {
+          const k = K[$("#ck").value];
+          return Array.from({ length: 6 }, (_, r) =>
+            Array.from({ length: 6 }, (_, c) => {
+              let s = 0;
+              for (let i = 0; i < 3; i++)
+                for (let j = 0; j < 3; j++) s += img[r + i][c + j] * k[i][j];
+              return s;
+            }),
+          );
+        };
+        const cell = (v, mx, hl) => {
+          const g = Math.round(255 * Math.min(1, Math.abs(v) / mx));
+          return `<i style="background:${v < 0 ? `rgb(${g},${(g / 2) | 0},${(g / 2) | 0})` : `rgb(${g},${g},${g})`};${hl ? "outline:2px solid var(--c);" : ""}">${Number.isInteger(v) ? v : v.toFixed(1)}</i>`;
+        };
+        const draw = () => {
+          const s = +$("#cs").value,
+            r = (s / 6) | 0,
+            c = s % 6,
+            k = K[$("#ck").value],
+            o = out(),
+            mx = Math.max(1, ...o.flat().map(Math.abs));
+          $("#ci").innerHTML = img
+            .map((row, i) =>
+              row
+                .map((v, j) =>
+                  cell(v, 1, i >= r && i < r + 3 && j >= c && j < c + 3),
+                )
+                .join(""),
+            )
+            .join("");
+          $("#ck3").innerHTML = k
+            .flat()
+            .map((v) => cell(v, 2, 0))
+            .join("");
+          $("#co").innerHTML = o
+            .map((row, i) =>
+              row.map((v, j) => cell(v, mx, i === r && j === c)).join(""),
+            )
+            .join("");
+          $("#cm").textContent = `out[${r},${c}] = ${o[r][c].toFixed(2)}`;
+        };
+        let t = null;
+        $("#cs").oninput = draw;
+        $("#ck").onchange = draw;
+        $("#cp").onclick = () => {
+          if (t) {
+            clearInterval(t);
+            t = null;
+            $("#cp").textContent = "Play";
+            return;
+          }
+          $("#cp").textContent = "Pause";
+          t = setInterval(() => {
+            const e = $("#cs");
+            e.value = (+e.value + 1) % 36;
+            draw();
+          }, 350);
+        };
+        draw();
+      })();
+
+      // ---------- Gradient descent
+      (() => {
+        const svg = $("#gd");
+        let w, path;
+        const L = (w) => (w - 2) ** 2,
+          X = (v) => 20 + (v + 6) * (400 / 16),
+          Y = (v) => 180 - Math.min(v, 64) * 2.6;
+        const reset = () => {
+          w = -4;
+          path = [w];
+          draw();
+        };
+        const draw = () => {
+          const lr = +$("#lr").value;
+          $("#lrv").textContent = "η = " + lr.toFixed(2);
+          let d = "M";
+          for (let v = -6; v <= 10; v += 0.25) d += `${X(v)},${Y(L(v))} `;
+          let s = `<path d="${d}" fill="none" stroke="var(--b)" stroke-width="2"/>`;
+          const pts = path.map((v) => [
+            X(Math.max(-6, Math.min(10, v))),
+            Y(L(v)),
+          ]);
+          s +=
+            `<polyline points="${pts.join(" ")}" fill="none" stroke="var(--a2)" stroke-dasharray="3 3"/>` +
+            pts
+              .map(
+                (p, i) =>
+                  `<circle cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 5 : 3}" fill="${i === pts.length - 1 ? "var(--c)" : "var(--a)"}"/>`,
+              )
+              .join("");
+          svg.innerHTML =
+            s +
+            `<text x="20" y="195">w</text><text x="${X(2) - 4}" y="195">minimum</text>`;
+          const l = L(w),
+            n = path.length - 1,
+            msg =
+              !isFinite(l) || l > 1e6
+                ? "Diverging: each step overshoots further than the last."
+                : lr >= 1 && n > 2
+                  ? "Oscillating or unstable: η is too large."
+                  : l < 1e-3
+                    ? "Converged."
+                    : lr < 0.05
+                      ? "Converging slowly: η is small."
+                      : "Descending.";
+          $("#gm").textContent =
+            `step ${n} · w = ${w.toFixed(3)} · loss = ${l < 1e6 ? l.toFixed(4) : "huge"} · ${msg}`;
+        };
+        const step = () => {
+          w -= +$("#lr").value * 2 * (w - 2);
+          path.push(w);
+          draw();
+        };
+        $("#gs").onclick = step;
+        $("#gr").onclick = () => {
+          for (let i = 0; i < 20; i++) step();
+        };
+        $("#gz").onclick = reset;
+        $("#lr").oninput = () => {
+          reset();
+        };
+        reset();
+      })();
+
+      // ---------- Evaluation
+      (() => {
+        const v = { TP: 40, FN: 8, FP: 5, TN: 47 };
+        $("#ev").innerHTML = Object.keys(v)
+          .map(
+            (k) =>
+              `<label>${k} <input type="number" min="0" value="${v[k]}" data-k="${k}" style="width:80px"></label>`,
+          )
+          .join("");
+        const draw = () => {
+          const { TP, FN, FP, TN } = v,
+            n = TP + FN + FP + TN,
+            pr = TP / (TP + FP) || 0,
+            rc = TP / (TP + FN) || 0,
+            f = (2 * pr * rc) / (pr + rc) || 0,
+            mx = Math.max(TP, FN, FP, TN, 1);
+          $("#evm").innerHTML = [TP, FN, FP, TN]
+            .map(
+              (x, i) =>
+                `<i style="background:color-mix(in srgb,${i % 3 ? "var(--a2)" : "var(--c)"} ${Math.round(25 + (75 * x) / mx)}%,var(--s2));min-height:56px;font-size:15px;color:var(--t)" title="${["TP", "FN", "FP", "TN"][i]}">${["TP", "FN", "FP", "TN"][i]}: ${x}</i>`,
+            )
+            .join("");
+          $("#evo").innerHTML = [
+            ["Accuracy", (TP + TN) / n || 0],
+            ["Precision", pr],
+            ["Recall", rc],
+            ["F1", f],
+          ]
+            .map(
+              ([a, b]) =>
+                `<div><strong>${(b * 100).toFixed(1)}%</strong>${a}</div>`,
+            )
+            .join("");
+        };
+        $$("#ev input").forEach(
+          (i) =>
+            (i.oninput = () => {
+              v[i.dataset.k] = Math.max(0, +i.value || 0);
+              draw();
+            }),
+        );
+        draw();
+      })();
+
+      // ---------- BLUEPRINT HANGAR
+      (() => {
+        const TAU = Math.PI * 2,
+          cs = Math.cos,
+          sn = Math.sin;
+
+        function build(fn) {
+          const V = [],
+            E = [],
+            L = [];
+          const v = (x, y, z) => V.push([x, y, z]) - 1;
+          const add = (a, b, k = 0) => E.push([a, b, k]);
+
+          const seg = (p, q, k = 0) => add(v(...p), v(...q), k);
+          const ring = (pts, k = 0) => {
+            const ids = pts.map((p) => v(...p));
+            ids.forEach((a, i) => add(a, ids[(i + 1) % ids.length], k));
+            return ids;
+          };
+          const link = (A, B, k = 0) => A.forEach((a, i) => add(a, B[i], k));
+          const cone = (t, R, k = 0) => R.forEach((b) => add(t, b, k));
+          const rg = (x, y, z, w, h, N = 12) =>
+            Array.from({ length: N }, (_, i) => [
+              x,
+              y + h * sn((i / N) * TAU),
+              z + w * cs((i / N) * TAU),
+            ]);
+          const tube = (x0, x1, r0, r1, y, z, N = 6, k = 0, nose = 0) => {
+            const A = ring(rg(x0, y, z, r0, r0, N), k),
+              B = ring(rg(x1, y, z, r1, r1, N), k);
+            link(A, B, k);
+            if (nose) cone(v(x0 + nose, y, z), A, k);
+            return [A, B];
+          };
+          const loft = (S, N = 12, k = 0) => {
+            let p = null;
+            S.forEach(([x, w, h, y]) => {
+              if (!w) {
+                p = v(x, y, 0);
+                return;
+              }
+              const R = ring(rg(x, y, 0, w, h, N), k);
+              typeof p === "number" ? cone(p, R, k) : p && link(p, R, k);
+              p = R;
+            });
+            return p;
+          };
+          fn({ v, seg, ring, link, rg, tube, loft, L });
+          return {
+            V,
+            L,
+            E: E.map(([a, b, k]) => [a, b, k, (V[a][0] + V[b][0]) / 2]),
+          };
+        }
+
+        const missile = build(({ seg, ring, link, rg, tube, loft, L }) => {
+          const S = [[78, 0, 0, 0]];
+          for (let i = 1; i <= 7; i++) {
+            const r = 12 * Math.pow(i / 7, 0.6);
+            S.push([78 - i * 7, r, r, 0]);
+          }
+          [22, 12, 2, -8, -18, -28, -38].forEach((x) => S.push([x, 12, 12, 0]));
+          S.push([-48, 11, 11, 0], [-56, 9, 9, 0], [-64, 7.5, 7.5, 0]);
+          const last = loft(S, 12);
+          [
+            [71, 4],
+            [22, 13],
+            [-8, 14],
+            [-38, 13],
+          ].forEach(([x, r]) => ring(rg(x, 0, 0, r, r), 1));
+          link(last, ring(rg(-60, 0, 0, 5, 5), 2), 2);
+          tube(58, 32, 4, 7, 0, 0, 8, 2);
+          tube(26, -46, 6, 6, 0, 0, 8, 2);
+          for (let k = 0; k < 4; k++) {
+            const a = (k * TAU) / 4 + TAU / 8,
+              P = (x, r) => [x, r * cs(a), r * sn(a)];
+            ring([P(-22, 12), P(-36, 36), P(-52, 36), P(-54, 10.5)]);
+            seg(P(-30, 24), P(-53, 24));
+            const b = (k * TAU) / 4,
+              Q = (x, r) => [x, r * cs(b), r * sn(b)];
+            ring([Q(52, 8), Q(46, 22), Q(40, 22), Q(40, 11)]);
+            ring([Q(32, 12), Q(24, 16), Q(-8, 16), Q(-10, 12)], 1);
+          }
+          L.push(
+            [71, 0, 0, "SEEKER HEAD", 40, -34],
+            [40, 0, 7, "WARHEAD", 36, 40],
+            [-8, 14, 0, "STAGE BREAK", -40, -40],
+            [-44, 25, 25, "AFT FINS", -36, -30],
+            [-64, 0, 0, "NOZZLE", -30, 40],
+          );
+        });
+
+        const jet = build(({ seg, ring, link, rg, tube, loft, L }) => {
+          loft(
+            [
+              [74, 0, 0, 0],
+              [68, 1.6, 1.6, 0],
+              [58, 4, 3.5, 0.5],
+              [46, 7, 6, 1],
+              [34, 10, 7.5, 1.5],
+              [20, 13, 8, 1],
+              [2, 14, 8, 0.5],
+              [-18, 13, 7.5, 0.5],
+              [-38, 11, 7, 0.5],
+              [-52, 10, 6.5, 0.5],
+              [-62, 9, 6, 0.5],
+            ],
+            12,
+          );
+          loft(
+            [
+              [56, 0, 0, 4],
+              [54, 1.2, 1.2, 4.5],
+              [46, 3.5, 3, 7],
+              [36, 5, 4, 8.2],
+              [26, 5, 3.5, 8],
+              [18, 3.5, 2, 7.5],
+            ],
+            8,
+            1,
+          );
+          [-1, 1].forEach((s) => {
+            link(
+              ring(
+                [
+                  [40, -3, 9 * s],
+                  [40, 3, 9 * s],
+                  [40, 3, 13 * s],
+                  [40, -3, 13 * s],
+                ],
+                1,
+              ),
+              ring(
+                [
+                  [14, -6, 10 * s],
+                  [14, 4, 10 * s],
+                  [14, 4, 17 * s],
+                  [14, -6, 17 * s],
+                ],
+                1,
+              ),
+              1,
+            );
+            const a = [26, -2, 9 * s],
+              b = [-30, -2, 64 * s],
+              c = [-46, -2, 64 * s],
+              d = [-50, -2, 10 * s];
+            ring([a, b, c, d]);
+            [0.25, 0.5, 0.75].forEach((f) => {
+              const m = (p, q) => p.map((u, i) => u + (q[i] - u) * f);
+              seg(m(a, b), m(d, c), 2);
+            });
+            ring([
+              [-44, 0, 8 * s],
+              [-62, 0, 34 * s],
+              [-70, 0, 34 * s],
+              [-68, 0, 7 * s],
+            ]);
+            ring([
+              [-28, 10, 6 * s],
+              [-50, 42, 16 * s],
+              [-62, 42, 16 * s],
+              [-62, 10, 6 * s],
+            ]);
+            ring([
+              [44, 2, 4 * s],
+              [34, 2, 22 * s],
+              [28, 2, 22 * s],
+              [30, 2, 5 * s],
+            ]);
+            [28, 46].forEach((z) => {
+              seg([-8, -2, z * s], [-8, -7, z * s], 1);
+              tube(6, -30, 2, 2, -9, z * s, 6, 0, 6);
+            });
+            tube(-6, -44, 1.6, 1.6, -2, 66 * s, 6, 0, 6);
+            const n = tube(-62, -70, 4.5, 3.8, 0.5, 5.5 * s, 8);
+            link(n[0], ring(rg(-66, 0.5, 5.5 * s, 3, 3, 8), 2), 2);
+          });
+          L.push(
+            [36, 12, 0, "CANOPY", 30, -40],
+            [28, 0, 15, "INTAKE", 40, 36],
+            [-18, -9, 28, "HARDPOINT", 44, 40],
+            [-50, 42, 16, "CANTED FIN", -44, -10],
+            [-70, 0.5, 5.5, "TWIN NOZZLE", -30, 40],
+          );
+        });
+
+        function view(id, model, o) {
+          const c = document.getElementById(id),
+            g = c.getContext("2d"),
+            rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+          let yaw = o.yaw,
+            pitch = o.pitch,
+            drag = false,
+            lx = 0,
+            ly = 0,
+            W,
+            H,
+            k = 1,
+            vis = true;
+          const col = (n, d) =>
+            getComputedStyle(document.documentElement)
+              .getPropertyValue(n)
+              .trim() || d;
+          const size = () => {
+            const d = devicePixelRatio || 1;
+            W = c.clientWidth;
+            H = c.clientHeight;
+            c.width = W * d;
+            c.height = H * d;
+            g.setTransform(d, 0, 0, d, 0, 0);
+          };
+          const proj = ([x, y, z]) => {
+            const cy = cs(yaw),
+              sy = sn(yaw),
+              x1 = x * cy + z * sy,
+              z1 = -x * sy + z * cy;
+            const cp = cs(pitch),
+              sp = sn(pitch),
+              y1 = y * cp - z1 * sp,
+              z2 = y * sp + z1 * cp,
+              f = 320 / (320 + z2);
+            return [W / 2 + x1 * f * k, H / 2 + o.dy - y1 * f * k, z2];
+          };
+          const line2 = (p, q) => {
+            g.beginPath();
+            g.moveTo(p[0], p[1]);
+            g.lineTo(q[0], q[1]);
+            g.stroke();
+          };
+
+          const draw = (t) => {
+            const line = col("--c", "#86e7dc"),
+              acc = col("--a", "#c8ff55");
+            k = Math.min(W / 190, H / 125) * o.zoom;
+            g.globalCompositeOperation = "source-over";
+            g.clearRect(0, 0, W, H);
+            g.lineWidth = 1;
+            g.strokeStyle = acc;
+            g.globalAlpha = 0.12;
+            for (let i = -100; i <= 100; i += 20) {
+              line2(proj([i, o.floor, -100]), proj([i, o.floor, 100]));
+              line2(proj([-100, o.floor, i]), proj([100, o.floor, i]));
+            }
+            g.globalAlpha = 0.3;
+            g.beginPath();
+            for (let i = 0; i <= 56; i++) {
+              const p = proj([
+                96 * cs((i / 56) * TAU),
+                o.floor,
+                96 * sn((i / 56) * TAU),
+              ]);
+              i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]);
+            }
+            g.stroke();
+            const ctr = proj([0, o.floor, 0]);
+            for (let j = 0; j < 8; j++) {
+              const a = t * 0.0011 - j * 0.07;
+              g.globalAlpha = 0.34 * (1 - j / 8);
+              line2(ctr, proj([96 * cs(a), o.floor, 96 * sn(a)]));
+            }
+
+            const d0 = proj([o.x0, o.floor, 78]),
+              d1 = proj([o.x1, o.floor, 78]);
+            g.globalAlpha = 0.6;
+            line2(d0, d1);
+            line2([d0[0], d0[1] - 5], [d0[0], d0[1] + 5]);
+            line2([d1[0], d1[1] - 5], [d1[0], d1[1] + 5]);
+            g.font = '10px "IBM Plex Mono", monospace';
+            g.fillStyle = acc;
+            g.textAlign = "center";
+            g.fillText(o.len, (d0[0] + d1[0]) / 2, (d0[1] + d1[1]) / 2 + 14);
+
+            const P = model.V.map(proj),
+              sc = ((t * 0.03) % 170) - 85;
+            g.globalCompositeOperation = "lighter";
+            model.E.forEach(([a, b, kd, mx]) => {
+              const z = (P[a][2] + P[b][2]) / 2,
+                hit = Math.abs(mx - sc) < 5;
+              g.strokeStyle = hit || kd === 1 ? acc : line;
+              g.lineWidth = hit ? 2 : 1.1;
+              g.globalAlpha = Math.min(
+                1,
+                Math.max(0.15, 0.62 - z / 170) *
+                  (kd === 2 && !hit ? 0.55 : 1) *
+                  (hit ? 1.5 : 1),
+              );
+              line2(P[a], P[b]);
+            });
+
+            g.strokeStyle = "#ff9a4d";
+            g.lineWidth = 1.2;
+            g.shadowColor = "#ff7a1a";
+            g.shadowBlur = 8;
+            o.flames.forEach(([x, y, z, r, len]) => {
+              const fl =
+                len * (0.8 + 0.2 * sn(t * 0.04 + x) + 0.15 * Math.random());
+              for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * TAU;
+                g.globalAlpha = 0.75;
+                line2(
+                  proj([x, y + r * sn(a), z + r * cs(a)]),
+                  proj([x - fl * (0.65 + 0.35 * (i % 2)), y, z]),
+                );
+              }
+            });
+            g.shadowBlur = 0;
+
+            g.globalCompositeOperation = "source-over";
+            g.strokeStyle = acc;
+            g.fillStyle = acc;
+            g.lineWidth = 1;
+            if (W >= 420)
+              model.L.forEach(([x, y, z, tx, dx, dy]) => {
+                const p = proj([x, y, z]),
+                  q = [p[0] + dx, p[1] + dy],
+                  e = dx < 0 ? -12 : 12;
+                g.globalAlpha = 0.85;
+                line2(p, q);
+                line2(q, [q[0] + e, q[1]]);
+                g.beginPath();
+                g.arc(p[0], p[1], 2.5, 0, TAU);
+                g.stroke();
+                g.textAlign = dx < 0 ? "right" : "left";
+                g.fillText(tx, q[0] + e + (dx < 0 ? -3 : 3), q[1] + 3);
+              });
+
+            g.globalAlpha = 0.55;
+            [
+              [10, 10, 1, 1],
+              [W - 10, 10, -1, 1],
+              [10, H - 10, 1, -1],
+              [W - 10, H - 10, -1, -1],
+            ].forEach(([x, y, sx, sy]) => {
+              g.beginPath();
+              g.moveTo(x, y + 14 * sy);
+              g.lineTo(x, y);
+              g.lineTo(x + 14 * sx, y);
+              g.stroke();
+            });
+            g.textAlign = "left";
+            g.globalAlpha = 0.7;
+            g.fillText(
+              `${o.tag} YAW ${(((((yaw * 180) / Math.PI) % 360) + 360) % 360) | 0}° PITCH ${((pitch * 180) / Math.PI) | 0}°`,
+              20,
+              H - 18,
+            );
+            g.globalAlpha = 1;
+          };
+
+          const tick = (t) => {
+            if (vis && !document.hidden) {
+              if (!drag) yaw += o.spin;
+              draw(t);
+            }
+            requestAnimationFrame(tick);
+          };
+          const still = () => rm && draw(0);
+          c.addEventListener("pointerdown", (e) => {
+            drag = true;
+            lx = e.clientX;
+            ly = e.clientY;
+            c.setPointerCapture(e.pointerId);
+          });
+          c.addEventListener("pointermove", (e) => {
+            if (!drag) return;
+            yaw += (e.clientX - lx) * 0.01;
+            pitch = Math.max(
+              -1.2,
+              Math.min(1.2, pitch + (e.clientY - ly) * 0.008),
+            );
+            lx = e.clientX;
+            ly = e.clientY;
+            still();
+          });
+          c.addEventListener("pointerup", () => (drag = false));
+          c.addEventListener("pointercancel", () => (drag = false));
+          c.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") {
+              yaw -= 0.15;
+              e.preventDefault();
+            }
+            if (e.key === "ArrowRight") {
+              yaw += 0.15;
+              e.preventDefault();
+            }
+            still();
+          });
+          new IntersectionObserver(
+            (en) => (vis = en[0].isIntersecting),
+          ).observe(c);
+          addEventListener("resize", () => {
+            size();
+            draw(performance.now());
+          });
+          size();
+          rm ? draw(0) : requestAnimationFrame(tick);
+        }
+
+        view("bpJet", jet, {
+          yaw: -0.7,
+          pitch: 0.38,
+          spin: 0.005,
+          zoom: 1,
+          dy: 4,
+          floor: -34,
+          tag: "JET",
+          x0: -70,
+          x1: 74,
+          len: "L = 144 u",
+          flames: [
+            [-70, 0.5, 5.5, 3.8, 34],
+            [-70, 0.5, -5.5, 3.8, 34],
+          ],
+        });
+        view("bpMissile", missile, {
+          yaw: 0.5,
+          pitch: 0.3,
+          spin: -0.005,
+          zoom: 1.05,
+          dy: 4,
+          floor: -34,
+          tag: "MSL",
+          x0: -64,
+          x1: 78,
+          len: "L = 142 u",
+          flames: [[-64, 0, 0, 5, 46]],
+        });
+      })();
+    </script>
+  </body>
+</html>
